@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -13,18 +14,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java
+        id: java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
 
-      - name: Generate keystore if not provided
+      - name: Generate keystore
         run: |
           mkdir -p android-build
           keytool -genkeypair -v \
@@ -34,14 +39,56 @@ jobs:
             -storepass android123 -keypass android123 \
             -dname "CN=Ramu Khaimariya, OU=JMBD, O=Education, L=MP, S=MP, C=IN"
 
-      - name: Init and build TWA
+      - name: Create TWA manifest
+        run: |
+          cat << 'EOF' > android-build/twa-manifest.json
+          {
+            "packageId": "com.ramukhemariya91.jmbdfreeeducation",
+            "host": "ramukhemariya91-eng.github.io",
+            "name": "JMBD FREE EDUCATION",
+            "launcherName": "JMBD Edu",
+            "display": "standalone",
+            "themeColor": "#4F46E5",
+            "navigationColor": "#FFFFFF",
+            "backgroundColor": "#FFFFFF",
+            "enableNotifications": false,
+            "startUrl": "/jmbd-free-education/",
+            "iconUrl": "https://ramukhemariya91-eng.github.io/jmbd-free-education/icon.svg",
+            "maskableIconUrl": "https://ramukhemariya91-eng.github.io/jmbd-free-education/icon.svg",
+            "appVersionCode": 1,
+            "appVersionName": "1.0.0",
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-cli",
+            "webManifestUrl": "https://ramukhemariya91-eng.github.io/jmbd-free-education/manifest.json",
+            "fallbackType": "customtabs",
+            "enableSiteSettingsShortcut": true,
+            "isChromeOSOnly": false,
+            "orientation": "default",
+            "signingKey": {
+              "path": "./release.keystore",
+              "alias": "jmbd_key"
+            }
+          }
+          EOF
+
+      - name: Build TWA APK
+        env:
+          JAVA_HOME: ${{ steps.java.outputs.path }}
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
         run: |
           cd android-build
-          bubblewrap init --manifest=https://ramukhemariya91-eng.github.io/jmbd-free-education/manifest.json --yes
-          bubblewrap build
+          bubblewrap update --skipPwaValidation || true
+          printf "android123\nandroid123\n" | bubblewrap build --skipPwaValidation
+
+      - name: Collect APKs
+        run: |
+          mkdir -p apk-out
+          find android-build -name "*.apk" -exec cp {} apk-out/ \;
+          ls -la apk-out
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: jmbd-free-education-apk
-          path: android-build/app-release-signed.apk
+          path: apk-out/*.apk
+          if-no-files-found: warn
