@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -68,27 +68,20 @@ jobs:
           }
           EOF
 
-      - name: Configure Bubblewrap paths
+      - name: Configure JDK only
         run: |
           mkdir -p ~/.bubblewrap
           JDK_DIR=$(dirname $(dirname $(readlink -f $(which java))))
-          SDK_DIR="/usr/local/lib/android/sdk"
           cat << EOF > ~/.bubblewrap/config.json
           {
-            "jdkPath": "$JDK_DIR",
-            "androidSdkPath": "$SDK_DIR"
+            "jdkPath": "$JDK_DIR"
           }
           EOF
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Build TWA APK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
           cd android-build
-          bubblewrap update --skipPwaValidation || true
-          printf "android123\nandroid123\n" | bubblewrap build --skipPwaValidation
+          printf "y\nandroid123\nandroid123\n" | bubblewrap build --skipPwaValidation
 
       - name: Collect APKs
         run: |
@@ -102,4 +95,3 @@ jobs:
           name: jmbd-free-education-apk
           path: apk-out/*.apk
           if-no-files-found: warn
-
