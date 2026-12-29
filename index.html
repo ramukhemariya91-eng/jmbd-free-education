@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="JMBD FREE EDUCATION — सरल और सुलभ ऑनलाइन पढ़ाई।">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <title>JMBD FREE EDUCATION</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="मुख्य नेविगेशन">
+        <a class="brand" href="#" aria-label="JMBD FREE EDUCATION होम">
+          <span class="brand-mark">J</span>
+          <span class="brand-name">JMBD <b>FREE<br>EDUCATION</b></span>
+        </a>
+        <p class="nav-label">मेन्यू</p>
+        <nav class="primary-nav">
+          <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span> डैशबोर्ड</button>
+          <button class="nav-item" data-page="subjects"><span class="nav-icon">▦</span> विषय</button>
+          <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span> नोट्स</button>
+          <button class="nav-item" data-page="videos"><span class="nav-icon">▷</span> वीडियो लेसन</button>
+          <button class="nav-item" data-page="chat"><span class="nav-icon">◌</span> शिक्षक से बात</button>
+        </nav>
+        <div class="sidebar-card">
+          <span class="mini-spark">✦</span>
+          <strong>हर दिन थोड़ा आगे</strong>
+          <p>आज की पढ़ाई पूरी करके अपनी streak बनाए रखें।</p>
+          <button class="text-button" data-page="subjects">पढ़ाई शुरू करें <span>→</span></button>
+        </div>
+        <button class="nav-item settings-link" data-page="profile"><span class="nav-icon">⚙</span> प्रोफ़ाइल और सुरक्षा</button>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">J</span><strong>JMBD <span>FREE EDUCATION</span></strong></div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="विषय, नोट्स या लेसन खोजें" aria-label="खोजें">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="top-actions">
+            <button class="icon-button" id="notification-button" aria-label="सूचनाएं">♧<i></i></button>
+            <button class="profile-button" data-page="profile"><span class="avatar">A</span><span class="profile-name">अमन कुमार<small>कक्षा 10</small></span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page-section active" id="page-home">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="sun-icon">☀</span> मंगलवार, 29 दिसंबर 2026</p>
+                <h1>नमस्ते, अमन <span class="wave">✦</span></h1>
+                <p class="muted">आज भी कुछ नया सीखने का अच्छा दिन है।</p>
+              </div>
+              <button class="button button-primary" data-page="subjects"><span>＋</span> पढ़ाई शुरू करें</button>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-copy">
+                <span class="hero-tag"><span class="live-dot"></span> आपकी पढ़ाई, आपकी रफ़्तार</span>
+                <h2>छोटे कदम,<br><em>बड़ी कामयाबी।</em></h2>
+                <p>अपने लक्ष्य पर ध्यान दें — हर lesson आपको आगे ले जाता है।</p>
+                <button class="button button-light" data-page="subjects">आज का लक्ष्य देखें <span>→</span></button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="book-stack"><span>✦</span><b>LEARN<br>EVERY<br>DAY</b></div>
+                <div class="art-pencil"></div><div class="art-star star-a">✦</div><div class="art-star star-b">✧</div>
+              </div>
+              <div class="hero-dots"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="section-heading">
+              <div><h2>आपकी पढ़ाई की झलक</h2><p class="muted">इस हफ़्ते की मेहनत रंग ला रही है।</p></div>
+              <button class="subtle-button" data-page="profile">पूरी रिपोर्ट <span>→</span></button>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">◷</span><span class="trend">↗ 12%</span></div><strong>8.5 <small>घंटे</small></strong><p>इस हफ़्ते पढ़ाई</p><div class="mini-bars"><i style="height:34%"></i><i style="height:51%"></i><i style="height:42%"></i><i style="height:73%"></i><i style="height:58%"></i><i style="height:86%"></i><i class="today" style="height:66%"></i></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">♨</span><span class="trend">जारी रखें</span></div><strong>6 <small>दिन</small></strong><p>पढ़ाई की streak</p><div class="streak-dots"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>•</i></div><small class="stat-caption">आपका best: 12 दिन</small></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="trend">इस महीने</span></div><strong>14 <small>लेसन</small></strong><p>पूरे किए गए</p><div class="progress-track"><span style="width:68%"></span></div><small class="stat-caption">महीने के लक्ष्य का 68%</small></article>
+            </div>
+
+            <div class="section-heading course-heading">
+              <div><h2>जहाँ छोड़ा था, वहीं से शुरू करें</h2><p class="muted">आपके हाल के लेसन</p></div>
+              <button class="subtle-button" data-page="subjects">सभी विषय <span>→</span></button>
+            </div>
+            <div class="course-grid">
+              <article class="course-card">
+                <div class="course-cover cover-math"><span class="course-symbol">∑</span><span class="cover-label">गणित</span></div>
+                <div class="course-info"><div class="course-meta"><span>कक्षा 10</span><span>•</span><span>अध्याय 4</span></div><h3>द्विघात समीकरण</h3><div class="course-progress"><div class="progress-track"><span style="width:72%"></span></div><span>72%</span></div><button class="continue-link" data-page="subjects">आगे पढ़ें <span>→</span></button></div>
+              </article>
+              <article class="course-card">
+                <div class="course-cover cover-science"><span class="course-symbol">⚛</span><span class="cover-label">विज्ञान</span></div>
+                <div class="course-info"><div class="course-meta"><span>कक्षा 10</span><span>•</span><span>अध्याय 2</span></div><h3>प्रकाश — परावर्तन</h3><div class="course-progress"><div class="progress-track"><span style="width:38%"></span></div><span>38%</span></div><button class="continue-link" data-page="subjects">आगे पढ़ें <span>→</span></button></div>
+              </article>
+              <article class="course-card course-cta"><div class="cta-icon">＋</div><h3>कुछ नया सीखें</h3><p>अपना अगला विषय चुनें और शुरुआत करें।</p><button class="button button-outline" data-page="subjects">विषय देखें <span>→</span></button></article>
+            </div>
+            <p class="demo-notice">डेमो प्रोटोटाइप: आपकी प्रगति इस डिवाइस पर ही सेव होती है। लाइव अकाउंट, भुगतान और शिक्षक चैट के लिए सुरक्षित सर्वर सेटअप आवश्यक है।</p>
+          </section>
+
+          <section class="page-section" id="page-subjects">
+            <div class="page-title"><div><p class="eyebrow">सीखें और आगे बढ़ें</p><h1>आपके विषय</h1><p class="muted">अपने syllabus के अनुसार लेसन चुनें।</p></div><span class="pill">कक्षा 10 <span>⌄</span></span></div>
+            <div class="subjects-grid">
+              <article class="subject-card"><span class="subject-art cover-math">∑</span><div><span class="course-meta">12 अध्याय · 48 लेसन</span><h2>गणित</h2><p>अवधारणाएँ, उदाहरण और अभ्यास।</p><button class="continue-link" data-page="notes">नोट्स और लेसन देखें →</button></div></article>
+              <article class="subject-card"><span class="subject-art cover-science">⚛</span><div><span class="course-meta">16 अध्याय · 52 लेसन</span><h2>विज्ञान</h2><p>भौतिकी, रसायन और जीव विज्ञान।</p><button class="continue-link" data-page="notes">नोट्स और लेसन देखें →</button></div></article>
+              <article class="subject-card"><span class="subject-art cover-english">Aa</span><div><span class="course-meta">10 अध्याय · 36 लेसन</span><h2>अंग्रेज़ी</h2><p>व्याकरण, लेखन और साहित्य।</p><button class="continue-link" data-page="notes">नोट्स और लेसन देखें →</button></div></article>
+              <article class="subject-card"><span class="subject-art cover-social">◉</span><div><span class="course-meta">14 अध्याय · 44 लेसन</span><h2>सामाजिक विज्ञान</h2><p>इतिहास, भूगोल और नागरिक शास्त्र।</p><button class="continue-link" data-page="notes">नोट्स और लेसन देखें →</button></div></article>
+            </div>
+          </section>
+
+          <section class="page-section" id="page-notes">
+            <div class="page-title"><div><p class="eyebrow">पढ़ें · दोहराएँ · बेहतर करें</p><h1>स्टडी नोट्स</h1><p class="muted">हर विषय के notes — आधे मुफ़्त, बाकी कम कीमत पर।</p></div><span class="pill">4 notes</span></div>
+            <div class="filter-row"><button class="filter-chip selected">सभी नोट्स</button><button class="filter-chip">मुफ़्त</button><button class="filter-chip">₹50–₹99</button></div>
+            <div class="notes-grid">
+              <article class="note-card" data-price="free"><div class="note-preview note-blue"><span>01</span><b>गणित</b><strong>द्विघात<br>समीकरण</strong><small>महत्वपूर्ण सूत्र</small></div><div class="note-details"><div class="note-line"><span>गणित · अध्याय 4</span><span class="price-free">मुफ़्त</span></div><h3>द्विघात समीकरण — quick revision</h3><p>सूत्र, हल करने की विधि और solved examples।</p><button class="button button-outline full-button note-open" data-title="द्विघात समीकरण — quick revision" data-price="मुफ़्त">नोट्स पढ़ें <span>→</span></button></div></article>
+              <article class="note-card" data-price="79"><div class="note-preview note-orange"><span>02</span><b>विज्ञान</b><strong>प्रकाश<br>और लेंस</strong><small>चित्र सहित सारांश</small></div><div class="note-details"><div class="note-line"><span>विज्ञान · अध्याय 2</span><span class="price-paid">₹79</span></div><h3>प्रकाश — परावर्तन और अपवर्तन</h3><p>Ray diagrams, नियम और परीक्षा के सवाल।</p><button class="button button-outline full-button note-open" data-title="प्रकाश — परावर्तन और अपवर्तन" data-price="₹79">विवरण देखें <span>→</span></button></div></article>
+              <article class="note-card" data-price="free"><div class="note-preview note-green"><span>03</span><b>अंग्रेज़ी</b><strong>Grammar<br>essentials</strong><small>एक नज़र में नियम</small></div><div class="note-details"><div class="note-line"><span>अंग्रेज़ी · व्याकरण</span><span class="price-free">मुफ़्त</span></div><h3>Tenses और sentence basics</h3><p>आसान examples के साथ revision sheet।</p><button class="button button-outline full-button note-open" data-title="Tenses और sentence basics" data-price="मुफ़्त">नोट्स पढ़ें <span>→</span></button></div></article>
+              <article class="note-card" data-price="99"><div class="note-preview note-purple"><span>04</span><b>सामाजिक विज्ञान</b><strong>भारत का<br>इतिहास</strong><small>timeline notes</small></div><div class="note-details"><div class="note-line"><span>सामाजिक विज्ञान · अध्याय 3</span><span class="price-paid">₹99</span></div><h3>राष्ट्रीय आंदोलन — संक्षिप्त नोट्स</h3><p>मुख्य घटनाएँ, तारीखें और revision questions।</p><button class="button button-outline full-button note-open" data-title="राष्ट्रीय आंदोलन — संक्षिप्त नोट्स" data-price="₹99">विवरण देखें <span>→</span></button></div></article>
+            </div>
+            <p class="demo-notice">Paid notes के checkout के लिए payment gateway अभी जोड़ा नहीं गया है। यहाँ कोई वास्तविक खरीद या भुगतान नहीं होता।</p>
+          </section>
+
+          <section class="page-section" id="page-videos">
+            <div class="page-title"><div><p class="eyebrow">देखें और सीखें</p><h1>वीडियो लेसन</h1><p class="muted">ऑफलाइन देखने के लिए लेसन सेव करें।</p></div><span class="pill"><span class="live-dot"></span> सीखना जारी</span></div>
+            <article class="video-card">
+              <div class="video-preview"><div class="video-decoration">∑</div><button class="play-button" id="play-video" aria-label="वीडियो चलाएँ">▶</button><span class="video-duration">0:05</span></div>
+              <div class="video-info"><div class="course-meta">गणित · कक्षा 10 · अध्याय 4</div><h2>द्विघात समीकरण को समझें</h2><p>5 सेकंड का sample lesson आपके browser में बनता है; इसे डाउनलोड करके ऑफलाइन चलाएँ।</p><div class="video-actions"><button class="button button-primary" id="download-video">↓ <span>ऑफलाइन सेव करें</span></button><span id="download-status" class="download-status" aria-live="polite"></span></div><p class="video-source-note">वीडियो local browser storage में रहता है और किसी server पर upload नहीं होता।</p></div>
+            </article>
+            <video id="lesson-video" class="lesson-video" controls preload="none" playsinline hidden></video>
+            <div class="section-heading"><div><h2>आपके लिए चुने गए</h2><p class="muted">छोटे lessons से शुरुआत करें।</p></div></div>
+            <div class="lesson-list"><button class="lesson-row" data-title="द्विघात समीकरण को समझें"><span class="lesson-thumb cover-math">∑</span><span><b>द्विघात समीकरण को समझें</b><small>गणित · 10 मिनट</small></span><span class="lesson-badge">मुफ़्त</span><span class="lesson-arrow">→</span></button><button class="lesson-row" data-title="प्रकाश के नियम और उदाहरण"><span class="lesson-thumb cover-science">⚛</span><span><b>प्रकाश के नियम और उदाहरण</b><small>विज्ञान · 14 मिनट</small></span><span class="lesson-badge">मुफ़्त</span><span class="lesson-arrow">→</span></button></div>
+          </section>
+
+          <section class="page-section" id="page-chat">
+            <div class="page-title"><div><p class="eyebrow">सवाल पूछें · मदद पाएँ</p><h1>शिक्षक से बात</h1><p class="muted">डेमो चैट — message केवल इस खुले session में दिखेगा।</p></div><span class="privacy-pill">⌑ केवल demo</span></div>
+            <div class="chat-layout"><aside class="teacher-list"><h3>आपके शिक्षक</h3><button class="teacher-item selected"><span class="teacher-avatar">R</span><span><b>राधा मैम</b><small>गणित शिक्षक</small></span><i class="online-dot"></i></button><button class="teacher-item"><span class="teacher-avatar teacher-two">S</span><span><b>सौरभ सर</b><small>विज्ञान शिक्षक</small></span></button><div class="chat-safety">🔒 <b>Privacy note</b><p>यह demo message कहीं भेजा या सेव नहीं करता। Live/E2E encrypted chat अभी उपलब्ध नहीं है।</p></div></aside><div class="chat-panel"><div class="chat-header"><span class="teacher-avatar">R</span><div><b>राधा मैम</b><small><i class="online-dot"></i> अभी उपलब्ध · गणित</small></div><button class="icon-button" aria-label="चैट विकल्प">•••</button></div><div class="chat-messages" id="chat-messages"><div class="chat-date">आज</div><div class="message received"><p>नमस्ते अमन! आज किस topic में मदद चाहिए?</p><small>10:24 am</small></div><div class="message sent"><p>Quadratic equations में factorisation समझना है।</p><small>10:26 am</small></div><div class="message received"><p>बिल्कुल! पहले ऐसा pair ढूँढते हैं जिसका product c और sum b हो। फिर उसी से middle term split करेंगे।</p><small>10:27 am</small></div></div><form class="chat-composer" id="chat-form"><button type="button" class="composer-plus" aria-label="अटैचमेंट">＋</button><input id="chat-input" type="text" placeholder="अपना सवाल लिखें..." autocomplete="off" aria-label="अपना सवाल लिखें"><button class="send-button" type="submit" aria-label="भेजें">↑</button></form></div></div>
+          </section>
+
+          <section class="page-section" id="page-profile">
+            <div class="page-title"><div><p class="eyebrow">आपका खाता और आपकी पसंद</p><h1>प्रोफ़ाइल और सुरक्षा</h1><p class="muted">डेमो छात्र प्रोफ़ाइल — data इसी browser में रहता है।</p></div></div>
+            <div class="profile-grid"><article class="profile-card"><div class="profile-card-head"><span class="avatar large-avatar">A</span><div><h2>अमन कुमार</h2><p>कक्षा 10 · विद्यार्थी</p></div><span class="demo-chip">डेमो</span></div><div class="profile-fields"><label>ईमेल<input value="aman@example.com" readonly></label><label>मोबाइल<input value="+91 ••••• ••210" readonly></label><label>रजिस्ट्रेशन status<input value="केवल UI demo — OTP सत्यापन नहीं" readonly></label></div><button class="button button-outline" id="register-button">अकाउंट सेटअप जानकारी</button></article><article class="profile-card privacy-card"><span class="stat-icon green">⌑</span><h2>आपकी privacy पहले</h2><p>इस prototype में login, OTP और live chat backend नहीं है। Location अपने-आप कभी access नहीं होती।</p><button class="button button-outline" id="location-button">मेरी location अभी दिखाएँ</button><small id="location-status" aria-live="polite">केवल आपकी स्पष्ट अनुमति के बाद; location सेव नहीं होगी।</small></article><article class="profile-card"><span class="stat-icon violet">◷</span><h2>पढ़ाई की गतिविधि</h2><p id="activity-summary">इस device पर demo lesson activity सेव है। Location और chat सेव नहीं होते।</p><button class="text-button" id="clear-progress">इस device की demo activity साफ़ करें →</button></article></div>
+          </section>
+        </div>
+      </main>
+      <nav class="mobile-nav" aria-label="मोबाइल नेविगेशन"><button class="active" data-page="home"><span>⌂</span>होम</button><button data-page="subjects"><span>▦</span>विषय</button><button data-page="notes"><span>▤</span>नोट्स</button><button data-page="chat"><span>◌</span>चैट</button><button data-page="profile"><span>⚙</span>खाता</button></nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="note-dialog" class="app-dialog"><button class="dialog-close" aria-label="बंद करें">×</button><span class="eyebrow">JMBD FREE EDUCATION · स्टडी नोट्स</span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-preview"><b>इस नोट में शामिल है</b><ul><li>महत्वपूर्ण अवधारणाओं का आसान सारांश</li><li>परीक्षा के लिए उपयोगी उदाहरण और अभ्यास</li><li>तेज़ revision के लिए मुख्य बिंदु</li></ul></div><button class="button button-primary full-button" id="dialog-action"></button><small class="dialog-footnote">डेमो में checkout या paid content unlock उपलब्ध नहीं है।</small></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
