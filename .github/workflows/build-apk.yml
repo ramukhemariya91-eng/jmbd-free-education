@@ -1,0 +1,47 @@
+name: Build TWA APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Generate keystore if not provided
+        run: |
+          mkdir -p android-build
+          keytool -genkeypair -v \
+            -keystore android-build/release.keystore \
+            -alias jmbd_key \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android123 -keypass android123 \
+            -dname "CN=Ramu Khaimariya, OU=JMBD, O=Education, L=MP, S=MP, C=IN"
+
+      - name: Init and build TWA
+        run: |
+          cd android-build
+          bubblewrap init --manifest=https://ramukhemariya91-eng.github.io/jmbd-free-education/manifest.json --yes
+          bubblewrap build
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmbd-free-education-apk
+          path: android-build/app-release-signed.apk
