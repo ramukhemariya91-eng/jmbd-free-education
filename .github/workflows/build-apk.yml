@@ -23,9 +23,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
 
@@ -71,10 +68,23 @@ jobs:
           }
           EOF
 
+      - name: Configure Bubblewrap paths
+        run: |
+          mkdir -p ~/.bubblewrap
+          JDK_DIR=$(dirname $(dirname $(readlink -f $(which java))))
+          SDK_DIR="/usr/local/lib/android/sdk"
+          cat << EOF > ~/.bubblewrap/config.json
+          {
+            "jdkPath": "$JDK_DIR",
+            "androidSdkPath": "$SDK_DIR"
+          }
+          EOF
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
       - name: Build TWA APK
         env:
-          JAVA_HOME: ${{ steps.java.outputs.path }}
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
           cd android-build
           bubblewrap update --skipPwaValidation || true
@@ -92,3 +102,4 @@ jobs:
           name: jmbd-free-education-apk
           path: apk-out/*.apk
           if-no-files-found: warn
+
